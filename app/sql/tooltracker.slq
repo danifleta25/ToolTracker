@@ -1,0 +1,48 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE EMPLEADO (
+    id_empleado INTEGER PRIMARY KEY AUTOINCREMENT,
+    dni VARCHAR(15) NOT NULL UNIQUE,
+    nombre VARCHAR(50) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    rol VARCHAR(20) NOT NULL,
+    usuario VARCHAR(50) UNIQUE,
+    contraseña VARCHAR(50)
+);
+
+CREATE TABLE HERRAMIENTA (
+    id_herramienta INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre VARCHAR(50) NOT NULL,
+    categoria VARCHAR(50) NOT NULL,
+    stock_total INT NOT NULL,
+    stock_disponible INT NOT NULL,
+    estado VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE PARTE_DIARIO (
+    id_parte INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_jefe_equipo INT NOT NULL,
+    fecha VARCHAR(10) NOT NULL,
+    estado VARCHAR(10) NOT NULL,
+    observaciones VARCHAR(255),
+    FOREIGN KEY (id_jefe_equipo) REFERENCES EMPLEADO(id_empleado)
+);
+
+CREATE TABLE PARTE_OPERARIO (
+    id_parte INT NOT NULL,
+    id_empleado INT NOT NULL,
+    PRIMARY KEY (id_parte, id_empleado),
+    FOREIGN KEY (id_parte) REFERENCES PARTE_DIARIO(id_parte),
+    FOREIGN KEY (id_empleado) REFERENCES EMPLEADO(id_empleado)
+);
+
+CREATE TABLE DETALLE_PARTE (
+    id_detalle INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_parte INT NOT NULL,
+    id_herramienta INT NOT NULL,
+    cantidad_retirada INT NOT NULL,
+    estado_retorno VARCHAR(10) NOT NULL,
+    incidencia VARCHAR(255),
+    FOREIGN KEY (id_parte) REFERENCES PARTE_DIARIO(id_parte),
+    FOREIGN KEY (id_herramienta) REFERENCES HERRAMIENTA(id_herramienta)
+);
