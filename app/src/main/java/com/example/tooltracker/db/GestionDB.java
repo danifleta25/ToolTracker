@@ -11,6 +11,7 @@ import com.example.tooltracker.model.Empleado;
 import com.example.tooltracker.model.Herramienta;
 import com.example.tooltracker.model.ParteDiario;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GestionDB extends SQLiteOpenHelper {
@@ -149,6 +150,56 @@ public class GestionDB extends SQLiteOpenHelper {
         return db.insert("EMPLEADO", null, cv) != -1;
     }
 
+    public List<Herramienta> obtenerHerramientas() {
+        List<Herramienta> lista = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT id_herramienta, nombre, categoria, stock_total, stock_disponible " +
+                        "FROM HERRAMIENTA ORDER BY nombre ASC",
+                null
+        );
+
+        if (cursor.moveToFirst()) {
+            do {
+                lista.add(new Herramienta(
+                        cursor.getInt(0),
+                        cursor.getString(1),
+                        cursor.getString(2),
+                        cursor.getInt(3),
+                        cursor.getInt(4),
+                        cursor.getString(5)
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return lista;
+    }
+
+    public List<Empleado> obtenerEmpleados() {
+        List<Empleado> lista = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT id_empleado, dni, nombre, apellidos, rol, usuario, contraseña " +
+                        "FROM EMPLEADO ORDER BY rol ASC, nombre ASC",
+                null
+        );
+
+        if (cursor.moveToFirst()) {
+            do {
+                lista.add(new Empleado(
+                        cursor.getInt(0),
+                        cursor.getString(1),
+                        cursor.getString(2),
+                        cursor.getString(3),
+                        cursor.getString(4),
+                        cursor.getString(5),
+                        cursor.getString(6)
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return lista;
+    }
 
     public boolean crearParteSalida(ParteDiario p, List<Empleado> operarios, List<DetalleParte> detalles) {
         SQLiteDatabase db = this.getWritableDatabase();
