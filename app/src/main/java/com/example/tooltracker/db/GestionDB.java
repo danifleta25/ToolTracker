@@ -154,7 +154,7 @@ public class GestionDB extends SQLiteOpenHelper {
         List<Herramienta> lista = new ArrayList<>();
         SQLiteDatabase db = getReadableDatabase();
         Cursor cursor = db.rawQuery(
-                "SELECT id_herramienta, nombre, categoria, stock_total, stock_disponible " +
+                "SELECT id_herramienta, nombre, categoria, stock_total, stock_disponible, estado " +
                         "FROM HERRAMIENTA ORDER BY nombre ASC",
                 null
         );
